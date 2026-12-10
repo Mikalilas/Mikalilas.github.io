@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>Portfolio - FolioOne Bootstrap Template</title>
+  <title>Portfolio - My CV</title>
   <meta name="description" content="">
   <meta name="keywords" content="">
 
@@ -70,13 +70,14 @@
 
   <main class="main">
 
+
     <!-- Portfolio Section -->
     <section id="portfolio" class="portfolio section">
 
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
         <h2>Portfolio</h2>
-        <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium totam rem aperiam</p>
+        <p>Graphs I created in MATLAB laboratory works 3 and 4.</p>
       </div><!-- End Section Title -->
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
@@ -84,138 +85,146 @@
         <div class="isotope-layout" data-default-filter="*" data-layout="masonry" data-sort="original-order">
           <ul class="portfolio-filters isotope-filters" data-aos="fade-up" data-aos-delay="200">
             <li data-filter="*" class="filter-active">All</li>
-            <li data-filter=".filter-strategy">Strategy</li>
-            <li data-filter=".filter-finance">Finance</li>
-            <li data-filter=".filter-operations">Operations</li>
-            <li data-filter=".filter-technology">Technology</li>
+            <li data-filter=".filter-lw3">LW3 – 2D Plots</li>
+            <li data-filter=".filter-lw4">LW4 – 3D Surfaces</li>
           </ul><!-- End Portfolio Filters -->
 
           <div class="row gy-4 isotope-container" data-aos="fade-up" data-aos-delay="300">
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-strategy">
+
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-lw3">
               <div class="portfolio-card">
                 <div class="portfolio-img">
-                  <img src="assets/img/portfolio/portfolio-1.webp" alt="Portfolio Item" class="img-fluid">
+                  <img src="assets/img/portfolio/lw3-fig1.png" alt="Point plot of f(x) = sin(x) + cos squared (x) with red markers and yellow centres from 0 to 2 pi" class="img-fluid" style="height:auto;">
                   <div class="portfolio-overlay">
-                    <a href="assets/img/portfolio/portfolio-1.webp" class="glightbox portfolio-lightbox"><i class="bi bi-plus"></i></a>
-                    <a href="#" class="portfolio-details-link"><i class="bi bi-link"></i></a>
+                    <a href="assets/img/portfolio/lw3-fig1.png" class="glightbox portfolio-lightbox" data-gallery="matlab"><i class="bi bi-plus"></i></a>
                   </div>
                 </div>
                 <div class="portfolio-info">
-                  <h4>Business Growth Strategy</h4>
-                  <p>Strategic Planning</p>
+                  <h4>LW3 – Point Plot</h4>
+                  <p>f(x) = sin(x) + cos²(x) shown as red markers with yellow centres; axis limits match the data minimum and maximum.</p>
                   <div class="portfolio-tags">
-                    <span>Strategy</span>
-                    <span>Consulting</span>
+                    <span>MATLAB</span>
+                    <span>2D Plot</span>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-finance">
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-lw3">
               <div class="portfolio-card">
                 <div class="portfolio-img">
-                  <img src="assets/img/portfolio/portfolio-2.webp" alt="Portfolio Item" class="img-fluid">
+                  <img src="assets/img/portfolio/lw3-fig2.png" alt="Line plot comparing x to the power e, 2e and 3e on the interval 0 to 1" class="img-fluid" style="height:auto;">
                   <div class="portfolio-overlay">
-                    <a href="assets/img/portfolio/portfolio-2.webp" class="glightbox portfolio-lightbox"><i class="bi bi-plus"></i></a>
-                    <a href="#" class="portfolio-details-link"><i class="bi bi-link"></i></a>
+                    <a href="assets/img/portfolio/lw3-fig2.png" class="glightbox portfolio-lightbox" data-gallery="matlab"><i class="bi bi-plus"></i></a>
                   </div>
                 </div>
                 <div class="portfolio-info">
-                  <h4>Financial Restructuring</h4>
-                  <p>Financial Advisory</p>
+                  <h4>LW3 – Power Functions</h4>
+                  <p>Comparison of x<sup>e</sup>, x<sup>2e</sup> and x<sup>3e</sup>. The curves share common values at x = 0 and x = 1.</p>
                   <div class="portfolio-tags">
-                    <span>Finance</span>
-                    <span>Investment</span>
+                    <span>MATLAB</span>
+                    <span>2D Plot</span>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-operations">
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-lw3">
               <div class="portfolio-card">
                 <div class="portfolio-img">
-                  <img src="assets/img/portfolio/portfolio-3.webp" alt="Portfolio Item" class="img-fluid">
+                  <img src="assets/img/portfolio/lw3-fig3.png" alt="3D quiver vector plot and bar chart of y = x cubed + sin(x)" class="img-fluid" style="height:auto;">
                   <div class="portfolio-overlay">
-                    <a href="assets/img/portfolio/portfolio-3.webp" class="glightbox portfolio-lightbox"><i class="bi bi-plus"></i></a>
-                    <a href="#" class="portfolio-details-link"><i class="bi bi-link"></i></a>
+                    <a href="assets/img/portfolio/lw3-fig3.png" class="glightbox portfolio-lightbox" data-gallery="matlab"><i class="bi bi-plus"></i></a>
                   </div>
                 </div>
                 <div class="portfolio-info">
-                  <h4>Supply Chain Optimization</h4>
-                  <p>Operations Management</p>
+                  <h4>LW3 – Vector &amp; Bar Plots</h4>
+                  <p>The function y = x³ + sin(x) shown as a 3D vector (quiver) plot and as a bar chart.</p>
                   <div class="portfolio-tags">
-                    <span>Operations</span>
-                    <span>Logistics</span>
+                    <span>MATLAB</span>
+                    <span>Specialized Plots</span>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-technology">
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-lw3">
               <div class="portfolio-card">
                 <div class="portfolio-img">
-                  <img src="assets/img/portfolio/portfolio-4.webp" alt="Portfolio Item" class="img-fluid">
+                  <img src="assets/img/portfolio/lw3-fig4.png" alt="Original and filtered signal with threshold lines, and stem plot with minimum and maximum markers" class="img-fluid" style="height:auto;">
                   <div class="portfolio-overlay">
-                    <a href="assets/img/portfolio/portfolio-4.webp" class="glightbox portfolio-lightbox"><i class="bi bi-plus"></i></a>
-                    <a href="#" class="portfolio-details-link"><i class="bi bi-link"></i></a>
+                    <a href="assets/img/portfolio/lw3-fig4.png" class="glightbox portfolio-lightbox" data-gallery="matlab"><i class="bi bi-plus"></i></a>
                   </div>
                 </div>
                 <div class="portfolio-info">
-                  <h4>Digital Transformation</h4>
-                  <p>Technology Consulting</p>
+                  <h4>LW3 – Signal Analysis</h4>
+                  <p>Original and filtered signals with thresholds U1 and U2; values above U1 as a stem plot with max and min voltage marked.</p>
                   <div class="portfolio-tags">
-                    <span>Technology</span>
-                    <span>Innovation</span>
+                    <span>MATLAB</span>
+                    <span>Signals</span>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-strategy">
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-lw4">
               <div class="portfolio-card">
                 <div class="portfolio-img">
-                  <img src="assets/img/portfolio/portfolio-5.webp" alt="Portfolio Item" class="img-fluid">
+                  <img src="assets/img/portfolio/lw4-fig1.png" alt="3D surface plot of f(x,y) = sin(x squared + y squared) with jet colormap" class="img-fluid" style="height:auto;">
                   <div class="portfolio-overlay">
-                    <a href="assets/img/portfolio/portfolio-5.webp" class="glightbox portfolio-lightbox"><i class="bi bi-plus"></i></a>
-                    <a href="#" class="portfolio-details-link"><i class="bi bi-link"></i></a>
+                    <a href="assets/img/portfolio/lw4-fig1.png" class="glightbox portfolio-lightbox" data-gallery="matlab"><i class="bi bi-plus"></i></a>
                   </div>
                 </div>
                 <div class="portfolio-info">
-                  <h4>Market Expansion</h4>
-                  <p>Strategic Planning</p>
+                  <h4>LW4 – Surface sin(x² + y²)</h4>
+                  <p>3D surface on random sorted points with the jet colormap and interpolated shading.</p>
                   <div class="portfolio-tags">
-                    <span>Strategy</span>
-                    <span>Growth</span>
+                    <span>MATLAB</span>
+                    <span>3D Surface</span>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-finance">
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-lw4">
               <div class="portfolio-card">
                 <div class="portfolio-img">
-                  <img src="assets/img/portfolio/portfolio-6.webp" alt="Portfolio Item" class="img-fluid">
+                  <img src="assets/img/portfolio/lw4-fig2.png" alt="3D surface plot of the paraboloid f(x,y) = 1 - 2x squared - 3y squared with cool colormap" class="img-fluid" style="height:auto;">
                   <div class="portfolio-overlay">
-                    <a href="assets/img/portfolio/portfolio-6.webp" class="glightbox portfolio-lightbox"><i class="bi bi-plus"></i></a>
-                    <a href="#" class="portfolio-details-link"><i class="bi bi-link"></i></a>
+                    <a href="assets/img/portfolio/lw4-fig2.png" class="glightbox portfolio-lightbox" data-gallery="matlab"><i class="bi bi-plus"></i></a>
                   </div>
                 </div>
                 <div class="portfolio-info">
-                  <h4>Investment Strategy</h4>
-                  <p>Financial Advisory</p>
+                  <h4>LW4 – Paraboloid</h4>
+                  <p>Surface of f(x,y) = 1 − 2x² − 3y² on [−2, 1] with the cool colormap and flat shading.</p>
                   <div class="portfolio-tags">
-                    <span>Finance</span>
-                    <span>Investment</span>
+                    <span>MATLAB</span>
+                    <span>3D Surface</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-lw4">
+              <div class="portfolio-card">
+                <div class="portfolio-img">
+                  <img src="assets/img/portfolio/lw4-fig3.png" alt="Semi-transparent blue 3D surface of z = 1 - (x squared + y squared)" class="img-fluid" style="height:auto;">
+                  <div class="portfolio-overlay">
+                    <a href="assets/img/portfolio/lw4-fig3.png" class="glightbox portfolio-lightbox" data-gallery="matlab"><i class="bi bi-plus"></i></a>
+                  </div>
+                </div>
+                <div class="portfolio-info">
+                  <h4>LW4 – Transparent Surface</h4>
+                  <p>Blue surface z = 1 − (x² + y²) drawn with 50% transparency.</p>
+                  <div class="portfolio-tags">
+                    <span>MATLAB</span>
+                    <span>3D Surface</span>
                   </div>
                 </div>
               </div>
             </div>
           </div><!-- End Portfolio Items Container -->
 
-        </div>
-
-        <div class="text-center mt-5" data-aos="fade-up" data-aos-delay="400">
-          <a href="#portfolio" class="btn btn-primary">View All Case Studies</a>
         </div>
 
       </div>

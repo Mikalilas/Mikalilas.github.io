@@ -4,9 +4,10 @@
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>Services - FolioOne Bootstrap Template</title>
-  <meta name="description" content="">
+  <title>Services - My CV</title>
+  <meta name="description" content="Mikas Macijauskas CV page">
   <meta name="keywords" content="">
+  <meta name="author" content="Mikas Macijauskas">
 
   <!-- Favicons -->
   <link href="assets/img/favicon.png" rel="icon">
@@ -26,25 +27,12 @@
 
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet">
-
-  <!-- =======================================================
-  * Template Name: FolioOne
-  * Template URL: https://bootstrapmade.com/folioone-bootstrap-portfolio-website-template/
-  * Updated: Aug 23 2025 with Bootstrap v5.3.7
-  * Author: BootstrapMade.com
-  * License: https://bootstrapmade.com/license/
-  ======================================================== -->
 </head>
 
 <body class="services-page">
 
   <header id="header" class="header d-flex align-items-center light-background sticky-top">
     <div class="container position-relative d-flex align-items-center justify-content-between">
-
-      <!-- <a href="index.html" class="logo d-flex align-items-center me-auto me-xl-0">
-      <img src="assets/img/logo.webp" alt="">
-      <h1 class="sitename">FolioOne</h1> 
-    </a> -->
 
       <nav id="navmenu" class="navmenu">
         <ul>
@@ -69,93 +57,117 @@
   </header>
 
   <main class="main">
-
-    <!-- Services Section -->
     <section id="services" class="services section">
-
-      <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
         <h2>Services</h2>
-      </div><!-- End Section Title -->
+        <p>What I can do for you.</p>
+      </div>
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
 
-        <div class="row justify-content-center g-5">
+        <!-- Task 2: 4x3 table (header row + 3 entries, 3 columns) -->
+        <h3>Price List</h3>
+        <div class="table-responsive mb-5">
+          <table class="table table-bordered table-striped align-middle">
+            <thead class="table-dark">
+              <tr>
+                <th>Service</th>
+                <th>Description</th>
+                <th>Price</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Website development</td>
+                <td>Creation of personal and portfolio websites</td>
+                <td>EUR 100</td>
+              </tr>
+              <tr>
+                <td>Python scripting</td>
+                <td>Automation scripts and small data-processing tools</td>
+                <td>EUR 60</td>
+              </tr>
+              <tr>
+                <td>MATLAB data visualisation</td>
+                <td>2D/3D graphs and plots for reports and lab works</td>
+                <td>EUR 40</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-          <div class="col-md-6" data-aos="fade-right" data-aos-delay="100">
-            <div class="service-item">
-              <div class="service-icon">
-                <i class="bi bi-code-slash"></i>
-              </div>
-              <div class="service-content">
-                <h3>Custom Web Development</h3>
-                <p>Curabitur arcu erat, accumsan id imperdiet et, porttitor at sem. Nulla quis lorem ut libero malesuada feugiat. Curabitur non nulla sit amet nisl tempus convallis. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-                <a href="" class="service-link">
-                  <span>Learn More</span>
-                  <i class="bi bi-arrow-right"></i>
-                </a>
-              </div>
-            </div>
-          </div><!-- End Service Item -->
+        <div class="row gy-4">
+          <!-- Task 3a + 3c: unordered list with a nested list -->
+          <div class="col-md-6">
+            <h3>Technologies &amp; Tools</h3>
+            <ul>
+              <li>HTML5, CSS3 and Bootstrap</li>
+              <li>Python
+                <ul>
+                  <li>NumPy</li>
+                  <li>Pandas</li>
+                  <li>Matplotlib</li>
+                </ul>
+              </li>
+              <li>C++</li>
+              <li>MATLAB</li>
+              <li>Git &amp; GitHub Pages</li>
+            </ul>
+          </div>
 
-          <div class="col-md-6" data-aos="fade-left" data-aos-delay="100">
-            <div class="service-item">
-              <div class="service-icon">
-                <i class="bi bi-phone-fill"></i>
-              </div>
-              <div class="service-content">
-                <h3>Mobile App Solutions</h3>
-                <p>Praesent sapien massa, convallis a pellentesque nec, egestas non nisi. Vivamus magna justo, lacinia eget consectetur sed. Quisque velit nisi, pretium ut lacinia in, elementum id enim. Donec rutrum congue leo eget malesuada.</p>
-                <a href="" class="service-link">
-                  <span>Learn More</span>
-                  <i class="bi bi-arrow-right"></i>
-                </a>
-              </div>
-            </div>
-          </div><!-- End Service Item -->
+          <!-- Task 3b: ordered list - stages of the first service -->
+          <div class="col-md-6">
+            <h3>Website Development Stages</h3>
+            <ol>
+              <li>Gathering requirements from the client</li>
+              <li>Design and choosing a template</li>
+              <li>Coding the HTML/CSS pages</li>
+              <li>Testing in different browsers and devices</li>
+              <li>Publishing on GitHub Pages</li>
+            </ol>
+          </div>
+        </div>
 
-          <div class="col-md-6" data-aos="fade-right" data-aos-delay="200">
-            <div class="service-item">
-              <div class="service-icon">
-                <i class="bi bi-palette2"></i>
-              </div>
-              <div class="service-content">
-                <h3>UI/UX Design</h3>
-                <p>Pellentesque in ipsum id orci porta dapibus. Proin eget tortor risus. Vivamus suscipit tortor eget felis porttitor volutpat. Vestibulum ac diam sit amet quam vehicula elementum sed sit amet dui.</p>
-                <a href="" class="service-link">
-                  <span>Learn More</span>
-                  <i class="bi bi-arrow-right"></i>
-                </a>
-              </div>
-            </div>
-          </div><!-- End Service Item -->
+        <!-- Complementary task: media content -->
+        <h3 class="mt-5">Media</h3>
+        <div class="row gy-4">
 
-          <div class="col-md-6" data-aos="fade-left" data-aos-delay="200">
-            <div class="service-item">
-              <div class="service-icon">
-                <i class="bi bi-bar-chart-line"></i>
-              </div>
-              <div class="service-content">
-                <h3>Digital Marketing</h3>
-                <p>Donec rutrum congue leo eget malesuada. Mauris blandit aliquet elit, eget tincidunt nibh pulvinar a. Nulla porttitor accumsan tincidunt. Curabitur aliquet quam id dui posuere blandit.</p>
-                <a href="" class="service-link">
-                  <span>Learn More</span>
-                  <i class="bi bi-arrow-right"></i>
-                </a>
-              </div>
+          <!-- 1b: video with the <video> tag -->
+          <div class="col-lg-6">
+            <h4>Person typing on a keyboard</h4>
+            <video controls width="100%" style="height:auto;">
+              <source src="assets/media/typing.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+          </div>
+
+          <!-- 1c: YouTube video with the <iframe> tag (embed URL) -->
+          <div class="col-lg-6">
+            <h4>YouTube video</h4>
+            <div class="ratio ratio-16x9">
+              <iframe src="https://www.youtube.com/embed/BoUVIhtqjAw"
+                      title="YouTube video player"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowfullscreen></iframe>
             </div>
-          </div><!-- End Service Item -->
+          </div>
+
+          <!-- 1d: audio with the <audio> tag -->
+          <div class="col-12">
+            <h4>Quartz clock ticking (1 minute)</h4>
+            <audio controls style="width:100%;">
+              <source src="assets/media/clock-ticking.mp3" type="audio/mpeg">
+              Your browser does not support the audio element.
+            </audio>
+          </div>
 
         </div>
 
       </div>
-
-    </section><!-- /Services Section -->
-
+    </section>
   </main>
 
   <footer id="footer" class="footer">
-
     <div class="container">
       <div class="copyright text-center ">
         <p>© <span>Copyright</span> <strong class="px-1 sitename">FolioOne</strong> <span>All Rights Reserved<br></span></p>
@@ -167,14 +179,9 @@
         <a href=""><i class="bi bi-linkedin"></i></a>
       </div>
       <div class="credits">
-        <!-- All the links in the footer should remain intact. -->
-        <!-- You can delete the links only if you've purchased the pro version. -->
-        <!-- Licensing information: https://bootstrapmade.com/license/ -->
-        <!-- Purchase the pro version with working PHP/AJAX contact form: [buy-url] -->
         Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a> | <a href="https://bootstrapmade.com/tools/">DevTools</a>
       </div>
     </div>
-
   </footer>
 
   <!-- Scroll Top -->
