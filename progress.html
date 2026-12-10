@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Progress - My CV</title>
+  <meta name="description" content="Mikas Macijauskas skill progress module">
+  <meta name="keywords" content="">
+
+  <!-- Favicons -->
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="assets/css/main.css" rel="stylesheet">
+  <!-- Custom CSS File (loaded after main.css) -->
+  <link href="assets/css/custom.css" rel="stylesheet">
+
+  <!-- =======================================================
+  * Template Name: FolioOne
+  * Template URL: https://bootstrapmade.com/folioone-bootstrap-portfolio-website-template/
+  * Updated: Aug 23 2025 with Bootstrap v5.3.7
+  * Author: BootstrapMade.com
+  * License: https://bootstrapmade.com/license/
+  ======================================================== -->
+</head>
+
+<body class="progress-page">
+
+  <header id="header" class="header d-flex align-items-center light-background sticky-top">
+    <div class="container position-relative d-flex align-items-center justify-content-between">
+
+      <!-- <a href="index.html" class="logo d-flex align-items-center me-auto me-xl-0">
+      <img src="assets/img/logo.webp" alt="">
+      <h1 class="sitename">FolioOne</h1> 
+    </a> -->
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="resume.html">Resume</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="progress.html" class="active">Progress</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+      <div class="header-social-links">
+        <a href="#" class="twitter"><i class="bi bi-twitter-x"></i></a>
+        <a href="#" class="facebook"><i class="bi bi-facebook"></i></a>
+        <a href="#" class="instagram"><i class="bi bi-instagram"></i></a>
+        <a href="#" class="linkedin"><i class="bi bi-linkedin"></i></a>
+      </div>
+
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Progress Module Section (interactive – Lab Work 12) -->
+    <section id="progress" class="progress-module section">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Skill Progress</h2>
+        <p>Track my software development skills, earn XP and level up my competency.</p>
+      </div><!-- End Section Title -->
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <!-- ===== Task 3 + 4: XP / Level / Rank + progress bar ===== -->
+        <div class="pm-panel pm-overview">
+          <div class="pm-info-row">
+            <div class="pm-profile">
+              <span class="pm-icon"><i class="bi bi-mortarboard"></i></span>
+              <div>
+                <strong>Software Development</strong>
+                <span class="pm-sub">Student progress</span>
+              </div>
+            </div>
+
+            <div class="pm-info-card pm-xp">
+              <span class="pm-icon"><i class="bi bi-stack"></i></span>
+              <div>
+                <span class="pm-label">Total XP</span>
+                <span class="pm-value" id="totalXp">0 XP</span>
+              </div>
+            </div>
+
+            <div class="pm-info-card pm-level">
+              <span class="pm-icon"><i class="bi bi-star"></i></span>
+              <div>
+                <span class="pm-label">Level</span>
+                <span class="pm-value" id="currentLevel">Level 1</span>
+              </div>
+            </div>
+
+            <div class="pm-info-card pm-rank">
+              <span class="pm-icon"><i class="bi bi-trophy"></i></span>
+              <div>
+                <span class="pm-label">Rank</span>
+                <span class="pm-value" id="currentRank">Beginner</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pm-progress">
+            <div class="pm-progress-head">
+              <span id="progressTitle">Progress to Level 2 (Trainee)</span>
+              <span class="pm-progress-num" id="progressNum">0% (0 / 50 XP)</span>
+            </div>
+            <div class="pm-progress-track" id="progressTrack" role="progressbar" aria-label="XP progress to next level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="pm-progress-fill" id="progressFill" style="width: 0%;"></div>
+            </div>
+            <span class="pm-progress-note" id="progressNote">50 XP remaining until the next level</span>
+          </div>
+
+          <!-- Level & rank system -->
+          <ul class="pm-levels" id="levelList">
+            <li class="is-current"><span class="pm-lvl">Lvl 1</span> 0&ndash;49 XP <em>Beginner</em></li>
+            <li><span class="pm-lvl">Lvl 2</span> 50&ndash;149 XP <em>Trainee</em></li>
+            <li><span class="pm-lvl">Lvl 3</span> 150&ndash;299 XP <em>Specialist</em></li>
+            <li><span class="pm-lvl">Lvl 4</span> &ge;300 XP <em>Professional</em></li>
+          </ul>
+        </div>
+
+        <!-- ===== Task 5: Statistics ===== -->
+        <div class="pm-panel pm-stats">
+          <h3 class="pm-stats-title">Statistics</h3>
+          <div class="pm-stat">
+            <span class="pm-icon"><i class="bi bi-code-slash"></i></span>
+            <div>
+              <span class="pm-label">Total Skills</span>
+              <span class="pm-value" id="statTotal">0</span>
+            </div>
+          </div>
+          <div class="pm-stat">
+            <span class="pm-icon pm-icon-green"><i class="bi bi-check2-circle"></i></span>
+            <div>
+              <span class="pm-label">Completed Skills</span>
+              <span class="pm-value" id="statCompleted">0</span>
+            </div>
+          </div>
+          <div class="pm-stat">
+            <span class="pm-icon pm-icon-blue"><i class="bi bi-bar-chart-line"></i></span>
+            <div>
+              <span class="pm-label">Completion Rate</span>
+              <span class="pm-value" id="statPercent">0%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== Task 2: Skill Kanban board ===== -->
+        <div class="pm-board-head">
+          <h3>Skill Kanban Board</h3>
+          <p>Manage and track my software development skills by progress status. Total XP of all skills: <strong id="allSkillsXp">0 XP</strong>.</p>
+        </div>
+
+        <div class="pm-board">
+
+          <!-- Planned -->
+          <div class="pm-column pm-planned">
+            <div class="pm-column-head">
+              <h4><i class="bi bi-calendar3"></i> Planned</h4>
+              <span class="pm-count" data-count="Planned">0 skills</span>
+            </div>
+            <div class="pm-card-list" data-status="Planned"></div>
+          </div>
+
+          <!-- In Progress -->
+          <div class="pm-column pm-inprogress">
+            <div class="pm-column-head">
+              <h4><i class="bi bi-arrow-repeat"></i> In Progress</h4>
+              <span class="pm-count" data-count="In Progress">0 skills</span>
+            </div>
+            <div class="pm-card-list" data-status="In Progress"></div>
+          </div>
+
+          <!-- Completed -->
+          <div class="pm-column pm-completed">
+            <div class="pm-column-head">
+              <h4><i class="bi bi-check-circle"></i> Completed</h4>
+              <span class="pm-count" data-count="Completed">0 skills</span>
+            </div>
+            <div class="pm-card-list" data-status="Completed"></div>
+          </div>
+
+        </div>
+      </div>
+
+    </section><!-- /Progress Module Section -->
+
+  </main>
+
+  <footer id="footer" class="footer">
+
+    <div class="container">
+      <div class="copyright text-center ">
+        <p>© <span>Copyright</span> <strong class="px-1 sitename">FolioOne</strong> <span>All Rights Reserved<br></span></p>
+      </div>
+      <div class="social-links d-flex justify-content-center">
+        <a href=""><i class="bi bi-twitter-x"></i></a>
+        <a href=""><i class="bi bi-facebook"></i></a>
+        <a href=""><i class="bi bi-instagram"></i></a>
+        <a href=""><i class="bi bi-linkedin"></i></a>
+      </div>
+      <div class="credits">
+        <!-- All the links in the footer should remain intact. -->
+        <!-- You can delete the links only if you've purchased the pro version. -->
+        <!-- Licensing information: https://bootstrapmade.com/license/ -->
+        <!-- Purchase the pro version with working PHP/AJAX contact form: [buy-url] -->
+        Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a> | <a href="https://bootstrapmade.com/tools/">DevTools</a>
+      </div>
+    </div>
+
+  </footer>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/php-email-form/validate.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/typed.js/typed.umd.js"></script>
+  <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
+  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+
+  <!-- Main JS File -->
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/custom.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,1476 @@
+/*==============================================================
+  custom.css – personal style overrides for the CV website
+  Loaded AFTER main.css so every rule here wins over the template.
+==============================================================*/
+
+/* New fonts: Space Grotesk (headings), Inter (body), JetBrains Mono (nav) */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap");
+
+/*--------------------------------------------------------------
+# 0. Variables (fonts & colour palette)
+--------------------------------------------------------------*/
+:root {
+  --default-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --heading-font: "Space Grotesk", "Inter", sans-serif;
+  --nav-font: "JetBrains Mono", ui-monospace, Consolas, monospace;
+
+  --background-color: #0f1419;   /* deep charcoal */
+  --default-color: #e6edf3;      /* near-white body text */
+  --heading-color: #ffffff;
+  --accent-color: #f5a524;       /* warm amber instead of template blue */
+  --accent-hover: #ffc25c;
+  --accent-active: #d98b0b;
+  --surface-color: #18212a;
+  --contrast-color: #1a1204;     /* dark text on amber surfaces */
+  --muted-color: #b4c0cb;        /* secondary text, ~9:1 on background */
+  --border-soft: rgba(255, 255, 255, 0.08);
+
+  --nav-color: #e6edf3;
+  --nav-hover-color: #f5a524;
+  --nav-mobile-background-color: #18212a;
+  --nav-dropdown-color: #e6edf3;
+  --nav-dropdown-hover-color: #f5a524;
+}
+
+.light-background {
+  --background-color: #131a21;
+  --surface-color: #1f2a35;
+}
+
+/* Contact page puts --contrast-color on dark surfaces, so keep it light there */
+.contact {
+  --contrast-color: #ffffff;
+}
+
+.contact .info-item:hover .icon-box i {
+  color: #1a1204;
+}
+
+/*--------------------------------------------------------------
+# 1. Typography (Task 2)
+--------------------------------------------------------------*/
+body {
+  font-family: var(--default-font);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--heading-font);
+  color: var(--heading-color);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+h1 { font-size: clamp(2.25rem, 4.5vw, 3.25rem); font-weight: 700; }
+h2 { font-size: clamp(1.75rem, 3.5vw, 2.5rem); font-weight: 700; }
+h3 { font-size: 1.5rem;  font-weight: 600; }
+h4 { font-size: 1.2rem;  font-weight: 600; }
+h5 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-color);
+}
+h6 {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted-color);
+}
+
+p {
+  font-size: 1rem;
+  line-height: 1.8;
+  margin-bottom: 1.15rem;
+  color: var(--muted-color);
+}
+
+strong, b { color: var(--default-color); font-weight: 600; }
+
+/* Page / section titles */
+.section-title h2 {
+  font-size: clamp(2.25rem, 5vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.25rem;
+  position: relative;
+  padding-bottom: 1.1rem;
+}
+
+.section-title h2::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 64px;
+  height: 4px;
+  transform: translateX(-50%);
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--accent-color), #ff7a45);
+}
+
+.section-title p {
+  max-width: 720px;
+  font-size: 1.1rem;
+  color: var(--muted-color);
+}
+
+/* Hero headings */
+.hero .hero-content h1 {
+  font-size: clamp(2.4rem, 5vw, 3.75rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.hero .hero-content h1 .highlight::after {
+  height: 6px;
+  bottom: 2px;
+  opacity: 0.35;
+  background: var(--accent-color);
+}
+
+.hero .hero-content h2 {
+  font-family: var(--nav-font);
+  font-size: 1.2rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--muted-color);
+}
+
+.hero .hero-content p {
+  font-size: 1.125rem;
+  color: var(--muted-color);
+}
+
+/* Headings inside sections */
+.about .intro-content .eyebrow {
+  font-family: var(--nav-font);
+  color: var(--accent-color);
+  font-size: 13px;
+}
+
+.about .intro-content .headline {
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.about .intro-content .lead {
+  color: var(--default-color);
+}
+
+.about .intro-content p {
+  color: var(--muted-color);
+}
+
+.skills .skill-box h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.skills .skill-box p {
+  opacity: 1;
+  color: var(--muted-color);
+}
+
+.resume .resume-item .resume-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.resume .resume-item article h4 {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.resume .resume-item article h5 {
+  font-family: var(--nav-font);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  color: var(--accent-color);
+  background: rgba(245, 165, 36, 0.12);
+  border: 1px solid rgba(245, 165, 36, 0.35);
+  border-radius: 999px;
+  padding: 0.25rem 0.75rem;
+}
+
+.resume .resume-item article .institution,
+.resume .resume-item article .company {
+  color: var(--muted-color);
+}
+
+.portfolio .portfolio-card .portfolio-info h4 {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.portfolio .portfolio-card .portfolio-info p {
+  color: var(--muted-color);
+}
+
+/*--------------------------------------------------------------
+# 2. Buttons (Task 3a)
+--------------------------------------------------------------*/
+.hero .hero-actions .btn,
+.about .intro-content .cta-group .btn-ghost,
+.portfolio .btn-primary,
+.contact .contact-form .btn {
+  font-family: var(--heading-font);
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.01em;
+  padding: 12px 28px;
+  border-radius: 10px;
+  border: 2px solid var(--accent-color);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Filled button */
+.hero .hero-actions .btn.btn-primary,
+.portfolio .btn-primary,
+.contact .contact-form .btn {
+  background: var(--accent-color);
+  border-color: var(--accent-color);
+  color: #1a1204;
+  box-shadow: 0 4px 0 var(--accent-active);
+}
+
+.hero .hero-actions .btn.btn-primary:hover,
+.portfolio .btn-primary:hover,
+.contact .contact-form .btn:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: #1a1204;
+  transform: translateY(-3px);
+  box-shadow: 0 7px 0 var(--accent-active), 0 12px 28px rgba(245, 165, 36, 0.3);
+}
+
+.hero .hero-actions .btn.btn-primary:active,
+.portfolio .btn-primary:active,
+.contact .contact-form .btn:active {
+  background: var(--accent-active);
+  border-color: var(--accent-active);
+  color: #1a1204;
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--accent-active);
+}
+
+/* Outline / ghost button */
+.hero .hero-actions .btn.btn-outline,
+.about .intro-content .cta-group .btn-ghost {
+  background: transparent;
+  color: var(--accent-color);
+  border-color: var(--accent-color);
+}
+
+.hero .hero-actions .btn.btn-outline:hover,
+.about .intro-content .cta-group .btn-ghost:hover {
+  background: rgba(245, 165, 36, 0.14);
+  color: var(--accent-hover);
+  border-color: var(--accent-hover);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(245, 165, 36, 0.18);
+}
+
+.hero .hero-actions .btn.btn-outline:active,
+.about .intro-content .cta-group .btn-ghost:active {
+  background: var(--accent-color);
+  color: #1a1204;
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.hero .hero-actions .btn:focus-visible,
+.about .intro-content .cta-group .btn-ghost:focus-visible,
+.portfolio .btn-primary:focus-visible,
+.contact .contact-form .btn:focus-visible {
+  outline: 3px solid var(--accent-hover);
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+/* Template gives .btn-ghost a :focus fill – reset it so only :focus-visible shows */
+.about .intro-content .cta-group .btn-ghost:focus:not(:focus-visible) {
+  background: transparent;
+  color: var(--accent-color);
+  box-shadow: none;
+}
+
+/*--------------------------------------------------------------
+# 3. Links (Task 3b)
+--------------------------------------------------------------*/
+a {
+  color: var(--accent-color);
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+a:active {
+  color: var(--accent-active);
+}
+
+a:focus-visible {
+  outline: 2px dashed var(--accent-color);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Text links inside content get a visible underline */
+.main p a,
+.footer .credits a,
+.contact .info-box a {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(245, 165, 36, 0.4);
+}
+
+.main p a:hover,
+.footer .credits a:hover,
+.contact .info-box a:hover {
+  text-decoration-color: var(--accent-hover);
+}
+
+.about .intro-content .cta-group .link-underline {
+  font-weight: 600;
+}
+
+.about .intro-content .cta-group .link-underline::after {
+  height: 2px;
+  background: var(--accent-color);
+}
+
+.about .intro-content .cta-group .link-underline:active {
+  color: var(--accent-active);
+}
+
+/* Social icon links (hero) */
+.hero .social-links a {
+  border-radius: 12px;
+  border: 1px solid var(--border-soft);
+  background: var(--surface-color);
+}
+
+.hero .social-links a:hover {
+  background: var(--accent-color);
+  color: #1a1204;
+}
+
+.hero .social-links a:active {
+  transform: translateY(0);
+  background: var(--accent-active);
+}
+
+/*--------------------------------------------------------------
+# 4. Spacing, layout & content blocks (Task 4)
+--------------------------------------------------------------*/
+section,
+.section {
+  padding: 96px 0;
+}
+
+.section-title {
+  padding-bottom: 48px;
+}
+
+@media (max-width: 768px) {
+  section,
+  .section {
+    padding: 64px 0;
+  }
+
+  .section-title {
+    padding-bottom: 32px;
+  }
+}
+
+/* ---- About ---- */
+.about .intro-content {
+  padding: 2.5rem;
+  background: var(--surface-color);
+  border: 1px solid var(--border-soft);
+  border-left: 4px solid var(--accent-color);
+  border-radius: 20px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+.about .intro-content .headline {
+  margin-bottom: 1.25rem;
+}
+
+.about .intro-content .cta-group {
+  margin-top: 2rem;
+}
+
+.about .profile-figure .profile-photo {
+  border-radius: 24px;
+  border: 4px solid var(--surface-color);
+  box-shadow: 14px 14px 0 rgba(245, 165, 36, 0.35), 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.about .profile-figure .profile-caption {
+  margin-top: 2rem;
+}
+
+.skills .skill-box {
+  padding: 1.75rem 1.75rem 2rem;
+  border: 1px solid var(--border-soft);
+  border-top: 3px solid var(--accent-color);
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+  height: 100%;
+}
+
+@media (max-width: 576px) {
+  .about .intro-content {
+    padding: 1.5rem;
+  }
+}
+
+/* ---- Resume ---- */
+.resume .resume-item {
+  margin-bottom: 3.5rem;
+}
+
+.resume .resume-item .resume-title {
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+}
+
+.resume .resume-item .resume-content {
+  padding-left: 2rem;
+  border-left: 2px dashed rgba(245, 165, 36, 0.35);
+}
+
+.resume .resume-item article {
+  margin-bottom: 1.75rem;
+  padding: 1.5rem 1.75rem;
+  background: var(--surface-color);
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.resume .resume-item article:hover {
+  border-color: rgba(245, 165, 36, 0.45);
+  transform: translateX(4px);
+}
+
+.resume .resume-item article:last-child {
+  margin-bottom: 0;
+}
+
+.resume .resume-item article p:last-child {
+  margin-bottom: 0;
+}
+
+/* timeline dot re-centred on the dashed line (2rem padding + 1px half-border + 8px half-dot) */
+.resume .resume-item article::before {
+  left: calc(-2rem - 9px);
+  top: 1.75rem;
+  background: var(--accent-color);
+  border: 3px solid var(--background-color);
+  box-shadow: 0 0 0 2px var(--accent-color);
+}
+
+.resume .skill-item {
+  margin-bottom: 1.75rem;
+}
+
+@media (max-width: 767.98px) {
+  .resume .resume-content {
+    padding-left: 1.5rem !important;
+  }
+
+  .resume article::before {
+    left: calc(-1.5rem - 9px) !important;
+  }
+
+  .resume .resume-item article {
+    padding: 1.25rem;
+  }
+}
+
+/* ---- Portfolio ---- */
+.portfolio .portfolio-filters {
+  gap: 12px;
+  margin-bottom: 2.5rem;
+}
+
+.portfolio .portfolio-filters li {
+  padding: 8px 22px;
+  border-radius: 10px;
+  border: 1px solid rgba(245, 165, 36, 0.35);
+}
+
+.portfolio .portfolio-filters li.filter-active {
+  color: #1a1204;
+}
+
+.portfolio .portfolio-card {
+  margin-bottom: 0.75rem;
+  border-radius: 18px;
+  border: 1px solid var(--border-soft);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+}
+
+.portfolio .portfolio-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(245, 165, 36, 0.5);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(245, 165, 36, 0.25);
+}
+
+.portfolio .portfolio-card .portfolio-info {
+  padding: 1.5rem 1.5rem 1.75rem;
+}
+
+.portfolio .portfolio-card .portfolio-info p {
+  margin-bottom: 1rem;
+}
+
+.portfolio .portfolio-card .portfolio-info .portfolio-tags span {
+  border-radius: 6px;
+  font-family: var(--nav-font);
+  font-size: 0.75rem;
+  color: var(--accent-hover);
+}
+
+.portfolio .portfolio-card .portfolio-img .portfolio-overlay a {
+  color: #1a1204;
+}
+
+/*--------------------------------------------------------------
+# 5. Selected components (Task 5) – appearance only
+--------------------------------------------------------------*/
+
+/* ---- Component A: Navigation bar ---- */
+.header {
+  background-color: rgba(15, 20, 25, 0.82);       /* 1. background */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(245, 165, 36, 0.25); /* 2. border */
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);      /* 3. shadow */
+  padding: 12px 0;                                 /* 4. spacing */
+}
+
+.scrolled .header {
+  background-color: rgba(15, 20, 25, 0.95);
+}
+
+@media (min-width: 1200px) {
+  .navmenu > ul {
+    gap: 4px;
+    padding: 5px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-soft);
+    border-radius: 999px;
+  }
+
+  .navmenu > ul > li {
+    padding: 0;
+  }
+
+  .navmenu a,
+  .navmenu a:focus {
+    font-size: 14px;
+    font-weight: 500;
+    padding: 8px 18px;
+    border-radius: 999px;
+  }
+
+  .navmenu > ul > li > a:before {
+    display: none;                                 /* drop template underline */
+  }
+
+  .navmenu li:hover > a {
+    color: var(--accent-hover);
+    background: rgba(245, 165, 36, 0.12);
+  }
+
+  .navmenu .active,
+  .navmenu .active:focus,
+  .navmenu li:hover > a.active {
+    color: #1a1204;
+    background: var(--accent-color);
+    box-shadow: 0 4px 14px rgba(245, 165, 36, 0.35);
+  }
+}
+
+@media (max-width: 1199px) {
+  .navmenu ul {
+    border-radius: 18px;
+    border: 1px solid rgba(245, 165, 36, 0.3);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    padding: 12px;
+  }
+
+  .navmenu a,
+  .navmenu a:focus {
+    border-radius: 10px;
+    margin-bottom: 4px;
+  }
+
+  .navmenu .active,
+  .navmenu .active:focus {
+    color: #1a1204;
+    background: var(--accent-color);
+  }
+}
+
+.header .header-social-links a {
+  color: var(--muted-color);
+  padding-left: 10px;
+}
+
+.header .header-social-links a:hover {
+  color: var(--accent-color);
+}
+
+/* ---- Component B: Back-to-top button ---- */
+.scroll-top {
+  width: 50px;
+  height: 50px;
+  right: 24px;
+  border-radius: 14px;                                          /* 1. radius */
+  background: linear-gradient(135deg, var(--accent-color), #ff7a45); /* 2. background */
+  border: 2px solid rgba(255, 255, 255, 0.2);                   /* 3. border */
+  box-shadow: 0 10px 24px rgba(245, 165, 36, 0.35);             /* 4. shadow */
+}
+
+.scroll-top.active {
+  bottom: 24px;
+}
+
+.scroll-top i {
+  font-size: 28px;
+  color: #1a1204;
+}
+
+.scroll-top:hover {
+  background: linear-gradient(135deg, var(--accent-hover), #ff9466);
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(245, 165, 36, 0.45);
+}
+
+/* ---- Component C: Progress bars (About + Resume skills) ---- */
+.skills .skill-box .progress,
+.resume .skill-item .progress {
+  height: 14px;                                       /* 1. size */
+  background: rgba(255, 255, 255, 0.06);              /* 2. track background */
+  border: 1px solid var(--border-soft);               /* 3. border */
+  border-radius: 4px;                                 /* 4. radius */
+  padding: 2px;
+}
+
+.skills .skill-box .progress .progress-bar,
+.resume .skill-item .progress .progress-bar {
+  border-radius: 2px;
+  background-color: var(--accent-color);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.18) 0 8px,
+    transparent 8px 16px
+  );
+  box-shadow: 0 0 12px rgba(245, 165, 36, 0.5);       /* 5. glow */
+}
+
+.resume .skill-item .progress .progress-bar {
+  overflow: visible;                                  /* show % label (Bootstrap clips it) */
+}
+
+.resume .skill-item .progress .progress-bar::after {
+  font-family: var(--nav-font);
+  color: var(--accent-hover);
+  top: -1.9rem;
+}
+
+/*==============================================================
+# 6. Complementary task – Lab 8 elements (services.html)
+==============================================================*/
+
+/* ---- 6.1 Unordered list: custom marker via ::before ---- */
+.services ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 0 0 1.5rem;
+}
+
+.services ul > li {
+  position: relative;
+  padding: 0.55rem 0 0.55rem 2rem;
+  color: var(--default-color);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.services ul > li:last-child {
+  border-bottom: none;
+}
+
+.services ul > li::before {
+  content: "\25B9";                     /* ▹ */
+  position: absolute;
+  left: 0.35rem;
+  top: 0.5rem;
+  color: var(--accent-color);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+/* ---- 6.2 Nested list: visually different from the main list ---- */
+.services ul ul {
+  margin: 0.6rem 0 0.2rem;
+  padding: 0.4rem 0.75rem;
+  background: rgba(255, 255, 255, 0.03);
+  border-left: 3px dashed rgba(245, 165, 36, 0.45);
+  border-radius: 0 10px 10px 0;
+}
+
+.services ul ul > li {
+  padding: 0.25rem 0 0.25rem 1.5rem;
+  font-family: var(--nav-font);
+  font-size: 0.875rem;
+  color: var(--muted-color);
+  border-bottom: none;
+}
+
+.services ul ul > li::before {
+  content: "\2013";                     /* – */
+  left: 0.2rem;
+  top: 0.2rem;
+  font-size: 0.95rem;
+  color: var(--muted-color);
+}
+
+/* ---- 6.3 Ordered list: CSS counter in a numbered badge ---- */
+.services ol {
+  list-style: none;
+  counter-reset: step;
+  padding-left: 0;
+  margin: 0 0 1.5rem;
+}
+
+.services ol > li {
+  counter-increment: step;
+  position: relative;
+  padding: 0.65rem 0 0.65rem 3.25rem;
+  min-height: 2.5rem;
+  color: var(--default-color);
+}
+
+.services ol > li::before {
+  content: counter(step, decimal-leading-zero);  /* 01, 02, 03 ... */
+  position: absolute;
+  left: 0;
+  top: 0.45rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: var(--accent-color);
+  color: #1a1204;
+  font-family: var(--nav-font);
+  font-size: 0.85rem;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(245, 165, 36, 0.3);
+}
+
+/* connector line between the steps */
+.services ol > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: calc(1.125rem - 1px);
+  top: 2.85rem;
+  bottom: -0.45rem;
+  width: 2px;
+  background: rgba(245, 165, 36, 0.35);
+}
+
+/* ---- 6.4 Table ---- */
+.services .table-responsive {
+  border-radius: 14px;
+  border: 1px solid var(--border-soft);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+}
+
+.services .table {
+  margin-bottom: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+/* consistent padding + centred content in every cell */
+.services .table th,
+.services .table td {
+  padding: 14px 20px;
+  text-align: center;
+  vertical-align: middle;
+  border: none;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+/* (a) header row – distinct from the data cells */
+.services .table thead tr {
+  background: linear-gradient(90deg, var(--accent-color), #ff7a45);
+}
+
+.services .table thead th {
+  background: transparent;
+  color: #1a1204;
+  font-family: var(--nav-font);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 2px solid var(--accent-active);
+  box-shadow: none;
+}
+
+/* (b) zebra rows */
+.services .table tbody tr td {
+  background-color: var(--surface-color);
+  color: var(--default-color);
+  box-shadow: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.services .table tbody tr:nth-child(even) td {
+  background-color: #222d38;
+}
+
+/* (b) hover effect */
+.services .table tbody tr:hover td {
+  background-color: rgba(245, 165, 36, 0.16);
+  color: #ffffff;
+}
+
+.services .table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* price column highlighted */
+.services .table tbody td:last-child {
+  font-family: var(--nav-font);
+  font-weight: 700;
+  color: var(--accent-hover);
+  white-space: nowrap;
+}
+
+/*==============================================================
+# 7. Lab 10 – User skill progress module (progress.html)
+==============================================================*/
+.progress-module {
+  --pm-planned: #8b9cff;      /* lavender – planned */
+  --pm-inprogress: #4cc3ff;   /* sky blue – in progress */
+  --pm-completed: #3ddc97;    /* green – completed */
+}
+
+/* ---- Shared panel look ---- */
+.progress-module .pm-panel {
+  background: var(--surface-color);
+  border: 1px solid var(--border-soft);
+  border-radius: 20px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  padding: 1.75rem;
+  margin-bottom: 1.75rem;
+}
+
+.progress-module .pm-icon {
+  flex: 0 0 auto;
+  width: 46px;
+  height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  font-size: 1.3rem;
+  color: var(--accent-color);
+  background: rgba(245, 165, 36, 0.12);
+  border: 1px solid rgba(245, 165, 36, 0.3);
+}
+
+.progress-module .pm-icon-green {
+  color: var(--pm-completed);
+  background: rgba(61, 220, 151, 0.12);
+  border-color: rgba(61, 220, 151, 0.3);
+}
+
+.progress-module .pm-icon-blue {
+  color: var(--pm-inprogress);
+  background: rgba(76, 195, 255, 0.12);
+  border-color: rgba(76, 195, 255, 0.3);
+}
+
+.progress-module .pm-label,
+.progress-module .pm-sub {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--muted-color);
+}
+
+.progress-module .pm-value {
+  display: block;
+  font-family: var(--heading-font);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--heading-color);
+}
+
+/* ---- Task 3: XP / Level / Rank row (Grid) ---- */
+.progress-module .pm-info-row {
+  display: grid;
+  grid-template-columns: 1.2fr repeat(3, 1fr);
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.progress-module .pm-profile,
+.progress-module .pm-info-card {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1rem 1.15rem;
+  border-radius: 14px;
+}
+
+.progress-module .pm-profile {
+  border-right: 1px solid var(--border-soft);
+  border-radius: 0;
+}
+
+.progress-module .pm-profile strong {
+  font-family: var(--heading-font);
+  font-size: 1.1rem;
+}
+
+.progress-module .pm-info-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-soft);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.progress-module .pm-info-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(245, 165, 36, 0.45);
+}
+
+.progress-module .pm-xp    { background: rgba(245, 165, 36, 0.08); }
+.progress-module .pm-level { background: rgba(61, 220, 151, 0.08); }
+.progress-module .pm-rank  { background: rgba(139, 156, 255, 0.10); }
+
+.progress-module .pm-level .pm-icon {
+  color: var(--pm-completed);
+  background: rgba(61, 220, 151, 0.12);
+  border-color: rgba(61, 220, 151, 0.3);
+}
+
+.progress-module .pm-rank .pm-icon {
+  color: var(--pm-planned);
+  background: rgba(139, 156, 255, 0.12);
+  border-color: rgba(139, 156, 255, 0.3);
+}
+
+/* ---- Task 4: XP progress bar ---- */
+.progress-module .pm-progress {
+  margin-top: 1.5rem;
+  padding: 1.1rem 1.25rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-soft);
+}
+
+.progress-module .pm-progress-head {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+  font-weight: 600;
+}
+
+.progress-module .pm-progress-num {
+  font-family: var(--nav-font);
+  font-size: 0.9rem;
+  color: var(--accent-hover);
+}
+
+.progress-module .pm-progress-track {           /* remaining part */
+  height: 16px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.progress-module .pm-progress-fill {            /* completed part */
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent-color), #ff7a45);
+  box-shadow: 0 0 14px rgba(245, 165, 36, 0.55);
+}
+
+.progress-module .pm-progress-note {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--muted-color);
+}
+
+/* level & rank legend */
+.progress-module .pm-levels {
+  list-style: none;
+  padding: 0;
+  margin: 1.25rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.6rem;
+}
+
+.progress-module .pm-levels li {
+  padding: 0.55rem 0.8rem;
+  border-radius: 10px;
+  border: 1px dashed var(--border-soft);
+  font-size: 0.85rem;
+  color: var(--muted-color);
+}
+
+.progress-module .pm-levels .pm-lvl {
+  font-family: var(--nav-font);
+  font-weight: 700;
+  color: var(--default-color);
+  margin-right: 0.35rem;
+}
+
+.progress-module .pm-levels em {
+  display: block;
+  font-style: normal;
+  color: var(--default-color);
+}
+
+.progress-module .pm-levels li.is-current {
+  border: 1px solid var(--accent-color);
+  background: rgba(245, 165, 36, 0.1);
+}
+
+.progress-module .pm-levels li.is-current em {
+  color: var(--accent-hover);
+  font-weight: 600;
+}
+
+/* ---- Task 5: Statistics (Flexbox) ---- */
+.progress-module .pm-stats {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem 2.5rem;
+}
+
+.progress-module .pm-stats-title {
+  margin: 0;
+  padding-right: 2.5rem;
+  border-right: 1px solid var(--border-soft);
+}
+
+.progress-module .pm-stat {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+/* ---- Task 2: Kanban board (Grid of Flexbox columns) ---- */
+.progress-module .pm-board-head {
+  margin: 2.5rem 0 1.25rem;
+}
+
+.progress-module .pm-board-head h3 {
+  margin-bottom: 0.35rem;
+}
+
+.progress-module .pm-board-head p {
+  margin: 0;
+}
+
+.progress-module .pm-board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.progress-module .pm-column {
+  --col: var(--pm-planned);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.1rem;
+  border-radius: 18px;
+  background: var(--surface-color);
+  border: 1px solid var(--border-soft);
+  border-top: 4px solid var(--col);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.3);
+}
+
+.progress-module .pm-inprogress { --col: var(--pm-inprogress); }
+.progress-module .pm-completed  { --col: var(--pm-completed); }
+
+.progress-module .pm-column-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.progress-module .pm-column-head h4 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.progress-module .pm-column-head h4 i {
+  color: var(--col);
+}
+
+.progress-module .pm-count {
+  font-family: var(--nav-font);
+  font-size: 0.75rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  color: var(--col);
+  border: 1px solid var(--col);
+}
+
+/* skill card */
+.progress-module .pm-card {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.95rem 1rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-soft);
+  border-left: 4px solid var(--col);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.progress-module .pm-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
+}
+
+.progress-module .pm-card-icon {
+  font-size: 1.35rem;
+  color: var(--col);
+}
+
+.progress-module .pm-card-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.progress-module .pm-card-body h5 {
+  margin: 0 0 0.35rem;
+  font-size: 1rem;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--heading-color);
+}
+
+.progress-module .pm-status {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.15rem 0.55rem;
+  border-radius: 6px;
+  color: var(--col);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--col);
+}
+
+/* Lab 12: list of generated cards + status dropdown */
+.progress-module .pm-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
+}
+
+.progress-module .pm-status-select {
+  cursor: pointer;
+  font-family: inherit;
+  outline: none;
+}
+
+.progress-module .pm-status-select:focus-visible {
+  box-shadow: 0 0 0 2px var(--col);
+}
+
+.progress-module .pm-status-select option {
+  color: #fff;
+  background: #1f1f1f;
+}
+
+.progress-module .pm-card-xp {
+  flex: 0 0 auto;
+  font-family: var(--nav-font);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.3rem 0.6rem;
+  border-radius: 8px;
+  color: var(--contrast-color);
+  background: var(--accent-color);
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 991.98px) {
+  .progress-module .pm-info-row {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .progress-module .pm-profile {
+    grid-column: 1 / -1;
+    border-right: none;
+    border-bottom: 1px solid var(--border-soft);
+  }
+
+  .progress-module .pm-board {
+    grid-template-columns: 1fr;
+  }
+
+  .progress-module .pm-levels {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 575.98px) {
+  .progress-module .pm-info-row {
+    grid-template-columns: 1fr;
+  }
+
+  .progress-module .pm-panel {
+    padding: 1.25rem;
+  }
+
+  .progress-module .pm-stats-title {
+    width: 100%;
+    padding-right: 0;
+    border-right: none;
+  }
+}
+
+/*==============================================================
+# 8. Lab 10 – Complementary task
+==============================================================*/
+
+/* ---- 8.1 Services: animated gradient background ---- */
+.services.section {
+  background: linear-gradient(
+    120deg,
+    #0f1419 0%,
+    #2a1d0b 25%,
+    #13263a 50%,
+    #2b1420 75%,
+    #0f1419 100%
+  );
+  background-size: 300% 300%;
+  animation: services-gradient 14s ease infinite;
+}
+
+@keyframes services-gradient {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ---- 8.2 About: animated CSS shapes ---- */
+.about.section {
+  position: relative;
+  overflow: hidden;
+}
+
+.about.section > .container {
+  position: relative;
+  z-index: 1;                       /* content stays above the shapes */
+}
+
+.about-shapes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.about-shapes .shape {
+  position: absolute;
+  opacity: 0.55;
+}
+
+/* circle – floating */
+.about-shapes .shape-circle {
+  width: 90px;
+  height: 90px;
+  top: 12%;
+  left: 3%;
+  border-radius: 50%;
+  border: 6px solid var(--accent-color);
+  animation: shape-float 6s ease-in-out infinite;
+}
+
+/* triangle – rotating */
+.about-shapes .shape-triangle {
+  width: 0;
+  height: 0;
+  top: 18%;
+  right: 6%;
+  border-left: 45px solid transparent;
+  border-right: 45px solid transparent;
+  border-bottom: 78px solid #ff7a45;
+  animation: shape-rotate 12s linear infinite;
+}
+
+/* square – scaling (pulsing) */
+.about-shapes .shape-square {
+  width: 60px;
+  height: 60px;
+  bottom: 10%;
+  left: 45%;
+  border-radius: 12px;
+  background: #4cc3ff;
+  animation: shape-scale 4s ease-in-out infinite;
+}
+
+/* small filled circle – floating, offset timing */
+.about-shapes .shape-dot {
+  width: 28px;
+  height: 28px;
+  bottom: 18%;
+  right: 12%;
+  border-radius: 50%;
+  background: #3ddc97;
+  animation: shape-float 5s ease-in-out infinite 1s;
+}
+
+@keyframes shape-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-28px); }
+}
+
+@keyframes shape-rotate {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes shape-scale {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50%      { transform: scale(1.45) rotate(45deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .services.section,
+  .about-shapes .shape {
+    animation: none;
+  }
+}
+
+/*==============================================================
+# 9. Lab 11 – Contact form
+==============================================================*/
+.contact .contact-form .form-label {
+  margin-bottom: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--default-color);
+}
+
+/* number inputs: hide browser spinners so they match the text fields */
+.contact .contact-form input[type="number"]::-webkit-outer-spin-button,
+.contact .contact-form input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.contact .contact-form input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* validation states */
+.contact .contact-form .form-control.is-invalid {
+  border-color: #ff5c5c;
+  background-image: none;
+  padding-right: 1.25rem;
+}
+
+.contact .contact-form .form-control.is-valid {
+  border-color: #3ddc97;
+  background-image: none;
+  padding-right: 1.25rem;
+}
+
+.contact .contact-form .field-error {
+  min-height: 1.25rem;
+  margin-top: 0.35rem;
+  font-size: 0.8rem;
+  color: #ff7b7b;
+}
+
+/* buttons */
+.contact .contact-form .form-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.contact .contact-form .btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.contact .contact-form .btn.btn-clear {
+  background: transparent;
+  color: var(--accent-color);
+  box-shadow: none;
+}
+
+.contact .contact-form .btn.btn-clear:hover {
+  background: rgba(245, 165, 36, 0.14);
+  color: var(--accent-hover);
+  box-shadow: none;
+}
+
+/* submitted data below the form */
+.contact .form-result {
+  margin-top: 2rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: 12px;
+  background: rgba(245, 165, 36, 0.08);
+  border: 1px solid rgba(245, 165, 36, 0.35);
+}
+
+.contact .form-result p {
+  margin: 0 0 0.35rem;
+  color: var(--default-color);
+}
+
+.contact .form-result .result-average {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(245, 165, 36, 0.35);
+  font-weight: 700;
+  color: var(--accent-hover);
+}
